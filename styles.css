@@ -1,0 +1,454 @@
+/* Global helpers */
+* {
+  box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.4;
+  color: #222;
+    /* Page gutters reserved for fixed sidebars */
+    padding-left: 120px;
+    padding-right: 120px;
+    /* Reserve space for the fixed header so content isn't hidden */
+    padding-top: 48px;
+}
+
+/* Site header + navigation */
+header {
+  background-color: #333333;
+  color: #fff;
+  /* reduced vertical padding to shorten header height */
+  padding: 0;
+  /* fixed compact header height */
+  height: 55px;
+  /* make header fixed at top and span full viewport width */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  /* extend header full-bleed so it covers the decorative sidebars */
+  margin-left: 0;
+  width: 100%;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  
+}
+/* Hide mobile nav toggle by default; shown only on small screens */
+.nav-toggle {
+    display: none;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 8px;
+        z-index: 1001;
+    }
+    
+    /* Style the hamburger bars */
+    .nav-toggle .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background-color: #fff;
+        position: relative;
+    }
+    
+    .nav-toggle .bar::before,
+    .nav-toggle .bar::after {
+        content: '';
+        position: absolute;
+        width: 25px;
+        height: 3px;
+        background-color: #fff;
+        left: 0;
+    }
+    
+    .nav-toggle .bar::before {
+        top: -8px;
+    }
+    
+    .nav-toggle .bar::after {
+        top: 8px;
+    }
+    
+    /* Hide the nav by default on mobile */
+    #main-nav {
+        display: none;
+    }
+    
+    /* Show nav when it has the 'open' class */
+    #main-nav.open {
+        display: block;
+        position: absolute;
+        top: 55px;
+        left: 0;
+        right: 0;
+        background-color: #333333;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+    
+    #main-nav.open .topnav {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    #main-nav.open .topnav a {
+        padding: 12px 16px;
+        border-radius: 0;
+    }
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 16px;
+}
+
+.topnav {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* site title size tuned to keep the header compact */
+.site-title { font-size: 1.25rem; margin: 0; line-height: 1; }
+
+/* Typography: traditional serif for headings and navigation */
+h1, h2, h3, h4, h5, h6, .site-title, .topnav a {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+.topnav a {
+  display: block;
+  color: #f1f1f1;
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+
+/* Ensure header text and links are white on top of the dark header */
+header .site-title { color: #fff; }
+header .topnav a { color: #f1f1f1 !important; }
+header .header-inner li { list-style: none; }
+
+/* Fixed decorative sidebar columns (repeat the book-stack image vertically) */
+.sidebar-left,
+.sidebar-right {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  background-image: url('Book\ Stack.jpg');
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 120px auto;
+  z-index: 1;
+  pointer-events: none;
+}
+.sidebar-left { left: 0; }
+.sidebar-right { right: 0; }
+
+/* Ensure header and content sit above the body background visually */
+.header-inner,
+.content {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+/* Headshot styling: centered with border and subtle shadow */
+.headshot {
+  display: block;
+  margin: 0 auto 12px auto;
+  width: 450px;
+  max-width: 80%;
+  height: auto;
+  border: 6px solid #e6e2d9;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+/* Ensure the image stays on top of the decorative frame */
+.headshot { position: relative; z-index: 2; }
+
+/* On narrower screens remove the side backgrounds to avoid layout issues */
+@media (max-width: 1100px) {
+  body {
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0; /* header returns to normal flow on small screens */
+  }
+  .sidebar-left,
+  .sidebar-right { display: none; }
+  .content { padding: 0 12px; }
+  /* On small screens revert header to normal flow */
+  header { position: relative; margin-left: 0; width: auto; box-shadow: none; }
+  /* Also remove left/right offsets on narrow screens so header fills viewport */
+  header { left: 0; right: 0; }
+}
+
+.topnav a:hover,
+.topnav a:focus {
+  background-color: #f1f1f1;
+  color: #d3d3d3;
+  outline: none;
+}
+
+/* Responsive: stack nav on small screens */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  /* Make site title a bit smaller on very narrow screens */
+  .site-title { font-size: 1.25rem; }
+  .topnav {
+    flex-direction: column;
+    display: none;
+    gap: 0;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #ffffffd0;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .nav-toggle:focus {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .nav-toggle .bar {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 6px 0 currentColor, 0 -6px 0 currentColor;
+  }
+
+  /* When nav is open */
+  .topnav.open {
+    display: flex;
+  }
+}
+
+/* Small utility spacing */
+.content {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* Center the homepage headshot image */
+.content > h2 > img {
+  display: block;
+  margin: 0 auto;
+  max-width: 500px;
+  width: 100%;
+  height: auto;
+}
+
+/*Start of Bookshelf*/
+/* Scoped centering utility */
+.centered-container {
+  display: flex;
+  justify-content: center;
+}
+.centered-text {
+  text-align: center;
+}
+
+/* Wrapper for bookshelf and bookends */
+.bookshelf-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 12px 0;
+  position: relative;
+}
+
+/* shelf plank graphic - under all books and bookends */
+.bookshelf-wrapper::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(350px);
+  height: 14px;
+  background: linear-gradient(180deg, #8b5a33, #6b3e1f);
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25) inset;
+  z-index: 1;
+}
+
+.bookshelf {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+  height: 360px;
+  background-color: transparent;
+  padding: 10px 12px 14px;
+  position: relative;
+  flex: 1;
+}
+
+.book-spine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  width: 50px;
+  color: white;
+  text-decoration: none;
+  font-family: sans-serif;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  z-index: 2;
+}
+
+.book-spine:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Individual book styles */
+#book1 {
+  background: linear-gradient(180deg, #1a3a5c 0px, #1a3a5c 12px, #2a4a6c 12px, #2a4a6c 14px, #2d5a7f 14px, #2d5a7f calc(100% - 14px), #2a4a6c calc(100% - 14px), #2a4a6c calc(100% - 12px), #1a3a5c calc(100% - 12px), #1a3a5c 100%),
+              repeating-linear-gradient(45deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 1px, transparent 1px, transparent 2px),
+              repeating-linear-gradient(-45deg, rgba(70,100,150,0.15) 0px, rgba(70,100,150,0.15) 1px, transparent 1px, transparent 2px),
+              radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 50%),
+              #2d5a7f;
+  background-size: 100% 100%, 3px 3px, 3px 3px, 100% 100%, 100% 100%;
+  width: 62px;
+  height: 260px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25), inset 1px 1px 3px rgba(0,0,0,0.3), inset -1px -1px 2px rgba(255,255,255,0.08);
+}
+
+#book2 {
+  background: linear-gradient(180deg, #4a3a2a 0px, #4a3a2a 12px, #5a4a3a 12px, #5a4a3a 14px, #6b5a4a 14px, #6b5a4a calc(100% - 14px), #5a4a3a calc(100% - 14px), #5a4a3a calc(100% - 12px), #4a3a2a calc(100% - 12px), #4a3a2a 100%),
+              repeating-linear-gradient(90deg, rgba(80,60,40,0.2) 0px, rgba(80,60,40,0.2) 1px, transparent 1px, transparent 2px),
+              radial-gradient(ellipse at 30% 50%, rgba(200,160,120,0.08) 0%, transparent 45%),
+              #6b5a4a;
+  background-size: 100% 100%, 2px 100%, 100% 100%, 100% 100%;
+  width: 48px;
+  height: 320px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.35), inset 1px 1px 3px rgba(255,255,255,0.08), inset -1px -1px 3px rgba(0,0,0,0.5);
+}
+
+#book3 {
+  background: linear-gradient(180deg, #3a1f4d 0px, #3a1f4d 12px, #4a2f5d 12px, #4a2f5d 14px, #5a3f6d 14px, #5a3f6d calc(100% - 14px), #4a2f5d calc(100% - 14px), #4a2f5d calc(100% - 12px), #3a1f4d calc(100% - 12px), #3a1f4d 100%),
+              repeating-linear-gradient(90deg, rgba(100,50,100,0.15) 0px, rgba(100,50,100,0.15) 1px, transparent 1px, transparent 2px),
+              repeating-linear-gradient(45deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 1px, transparent 1px, transparent 2px),
+              radial-gradient(ellipse at 25% 50%, rgba(200,150,200,0.1) 0%, transparent 45%),
+              #5a3f6d;
+  background-size: 100% 100%, 2px 100%, 3px 3px, 100% 100%, 100% 100%;
+  width: 54px;
+  height: 300px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3), inset 1px 1px 3px rgba(0,0,0,0.3), inset -1px -1px 2px rgba(255,255,255,0.06);
+}
+
+.spine-title {
+  font-size: 0.9em;
+  font-weight: 700;
+  font-family: 'Merriweather', Georgia, serif;
+  font-variant: small-caps;
+  transform: rotate(90deg);
+  transform-origin: center;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.1;
+  display: inline-block;
+  color: #f5f5f5;
+  text-shadow: 
+    -1px -1px 0 rgba(0,0,0,0.8),
+    1px -1px 0 rgba(0,0,0,0.8),
+    -1px 1px 0 rgba(0,0,0,0.8),
+    1px 1px 0 rgba(0,0,0,0.8),
+    0 0 3px rgba(0,0,0,0.6);
+  letter-spacing: 0.5px;
+}
+
+/* Mobile List Styles - Hidden by default */
+.book-list {
+  display: none;
+  list-style: none;
+  padding: 0;
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+.book-list li {
+  margin-bottom: 8px;
+}
+
+.book-list a {
+  display: block;
+  padding: 15px 20px;
+  text-decoration: none;
+  color: white;
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.book-list a:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.book-list .book1-link {
+  background: linear-gradient(135deg, #2d5a7f, #1a3a5c);
+}
+
+.book-list .book2-link {
+  background: linear-gradient(135deg, #6b5a4a, #4a3a2a);
+}
+
+.book-list .book3-link {
+  background: linear-gradient(135deg, #5a3f6d, #3a1f4d);
+}
+
+/* Media Query - Switch to list on small screens */
+@media (max-width: 600px) {
+  .bookshelf-wrapper {
+    display: none;
+  }
+  
+  .book-list {
+    display: block;
+  }
+}
